@@ -1,0 +1,115 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8">
+  <title>Calculadora com Callback</title>
+  <style>
+    body {
+      font-family: Arial, sans-serif;
+      background-color: #f4f4f9;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      height: 100vh;
+    }
+    .calculadora {
+      background: #fff;
+      padding: 20px;
+      border-radius: 10px;
+      box-shadow: 0px 4px 8px rgba(0,0,0,0.2);
+      text-align: center;
+      width: 300px;
+    }
+    input {
+      width: 100px;
+      padding: 5px;
+      margin: 10px;
+      font-size: 16px;
+      text-align: center;
+    }
+    button {
+      margin: 5px;
+      padding: 10px 15px;
+      font-size: 16px;
+      border: none;
+      border-radius: 5px;
+      cursor: pointer;
+      color: white;
+      transition: background-color 0.3s;
+    }
+    .somar { background-color: #28a745; }
+    .somar:hover { background-color: #1e7e34; }
+    .subtrair { background-color: #dc3545; }
+    .subtrair:hover { background-color: #a71d2a; }
+    .multiplicar { background-color: #ffc107; color: black; }
+    .multiplicar:hover { background-color: #e0a800; }
+    .dividir { background-color: #17a2b8; }
+    .dividir:hover { background-color: #117a8b; }
+    #resultado {
+      margin-top: 15px;
+      font-size: 18px;
+      font-weight: bold;
+      color: #333;
+    }
+  </style>
+</head>
+<body>
+  <div class="calculadora">
+    <h2>Calculadora</h2>
+    <input type="number" id="n1" placeholder="Número 1">
+    <input type="number" id="n2" placeholder="Número 2"><br>
+
+    <button class="somar" onclick="somar()">+</button>
+    <button class="subtrair" onclick="subtrair()">-</button>
+    <button class="multiplicar" onclick="multiplicar()">*</button>
+    <button class="dividir" onclick="dividir()">/</button>
+
+    <div id="resultado">Resultado: </div>
+  </div>
+
+  <script>
+    // Função genérica que recebe operação e callback
+    function calcular(n1, n2, operacao, callback) {
+      let resultado = operacao(n1, n2);
+      document.getElementById("resultado").innerText = "Resultado: " + resultado;
+      callback(resultado); // chama o callback depois do cálculo
+    }
+
+    // Operações
+    function somar() {
+      let n1 = parseFloat(document.getElementById("n1").value);
+      let n2 = parseFloat(document.getElementById("n2").value);
+      calcular(n1, n2, (a, b) => a + b, mostrarMensagem);
+    }
+
+    function subtrair() {
+      let n1 = parseFloat(document.getElementById("n1").value);
+      let n2 = parseFloat(document.getElementById("n2").value);
+      calcular(n1, n2, (a, b) => a - b, mostrarMensagem);
+    }
+
+    function multiplicar() {
+      let n1 = parseFloat(document.getElementById("n1").value);
+      let n2 = parseFloat(document.getElementById("n2").value);
+      calcular(n1, n2, (a, b) => a * b, mostrarMensagem);
+    }
+
+    function dividir() {
+      let n1 = parseFloat(document.getElementById("n1").value);
+      let n2 = parseFloat(document.getElementById("n2").value);
+      if (n2 === 0) {
+        document.getElementById("resultado").innerText = "Erro: divisão por zero!";
+      } else {
+        calcular(n1, n2, (a, b) => a / b, mostrarMensagem);
+      }
+    }
+
+    // Callback: ação extra após o cálculo
+    function mostrarMensagem(resultado) {
+      console.log("✅ O cálculo terminou! Resultado foi: " + resultado);
+      // muda a cor do resultado para destacar
+      document.getElementById("resultado").style.color = "#007bff";
+    }
+  </script>
+</body>
+</html>
